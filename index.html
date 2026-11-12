@@ -13,8 +13,16 @@
 <!-- Fase 12 · Brief 04 (A): el tema oscuro antes del primer cuadro, para que el splash no destelle en blanco. aplicarTema() (app.js) sigue mandando -->
 <!-- Fase 12 · Brief 07 (A): también el alto contraste y el tamaño de letra -->
 <script>try{var d=document.documentElement,t=localStorage.getItem('taremi-tema'),c=localStorage.getItem('taremi-contraste'),l=localStorage.getItem('taremi-letra');if(t==='oscuro'||(t==='sistema'&&matchMedia('(prefers-color-scheme: dark)').matches))d.setAttribute('data-tema','oscuro');if(c==='alto')d.setAttribute('data-contraste','alto');if(l==='grande'||l==='muy-grande')d.setAttribute('data-letra',l);}catch(e){}</script>
-<!-- Fase 11 · analítica -->
-<script defer src="https://t.contentsquare.net/uxa/b57f38b46b770.js"></script>
+<!-- Fase 12 · Brief 10: analítica de Vercel (antes Contentsquare). Solo en el dominio publicado -->
+<script>
+if (location.hostname.endsWith('vercel.app')) {
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  var va = document.createElement('script');
+  va.defer = true;
+  va.src = '/_vercel/insights/script.js';
+  document.head.appendChild(va);
+}
+</script>
 </head>
 <body>
   <!-- Fase 10 · Rediseño · Brief 14 · mascota: degradado una sola vez (Fase 11 · Brief 18: sin recorte ni grano); cada mascota los referencia (sin ids repetidos). Colores en tokens (--tm-*) -->
