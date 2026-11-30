@@ -1882,7 +1882,7 @@ button.thumb{padding:0;cursor:pointer;}
 /* mes del Calendario sobre la cuadrícula, con flechas (inactivas: el prototipo solo tiene septiembre) */
 .cal-head{padding:0;}
 .cal-nav{width:48px;height:48px;margin:-2px 0;color:var(--r-texto);} /* Fase 10 · Brief 28 */
-.cal-nav:disabled{color:var(--r-texto-2);cursor:default;}
+.cal-nav[hidden]{visibility:hidden;} /* Fase 12 · Brief 11b: la flecha del borde del rango se oculta sin correr el rótulo (sale la regla de :disabled) */
 /* pantallas angostas: el título baja un poco y el filtro se compacta para caber en una fila */
 @container (max-width:400px){ /* Fase 10 · Brief 42: antes @media */
   /* Fase 12 · Brief 07b: sale el título en --fs-h2; el filtro ya no va al lado y el título vuelve a --fs-h1 con «…» */

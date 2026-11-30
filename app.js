@@ -163,7 +163,7 @@ var PROFILES = {
       labv:'Colesterol total|168 mg/dL;Triglicéridos|142 mg/dL|hi;HDL|52 mg/dL;LDL|98 mg/dL', labn:'Triglicéridos por encima del rango esperado.',
       tv:'Terapias de lenguaje', tvl:'terapias de lenguaje', tvc:'terapia de lenguaje', /* Fase 12 · Brief 08Ad: la cita, en singular, para «Hoy es…» */
       /* Fase 10 · Brief 06: trámite que nace de "Me dieron órdenes nuevas" en ped; sigd = desde cuándo se puede agendar */
-      tsig:'Vacuna de los 12 meses', tsigl:'vacuna de los 12 meses', sigd:'24 de noviembre', /* Fase 11 · Brief 01b */
+      tsig:'Vacuna de los 12 meses', tsigl:'vacuna de los 12 meses', sigd:'22 de diciembre', /* Fase 11 · Brief 01b */
       docm:'Dra. Alejandra Mendoza', docms:'Dra. Mendoza', doc1:'Dra. Paula López',
       doc2:'Dr. Andrés Gil', doc3:'Dr. Ramírez', docv:'Dr. Camilo Vargas', /* Fase 11 · Brief 01b */ docu:'Dr. De las Salas',
       sede1:'Compensar Centro', sede2:'Compensar Calle 127', dir1:'Cra 13 #52-30',
@@ -183,7 +183,7 @@ var PROFILES = {
     tint:{SF:'#FFF7EC', MT:'#F1F7FF', SO:'#F7F4FF', MA:'#FFECF2'},
     dark:{SF:'var(--r-texto)', MT:'var(--r-texto)', SO:'var(--r-texto)', MA:'var(--r-texto)'}, /* Fase 10 · Brief 22: rol, no hex */
     hide:[],
-    nac:{SO:'14/05/1990', SF:'24/11/2025', MA:'23/08/1961'} /* Fase 11 · Brief 01b */ /* Fase 10 · Rediseño · Brief 13b (corrección 2): fechas de arranque (OB_NAC); la de {p2} es nac2raw */
+    nac:{SO:'14/05/1990', SF:'22/12/2025', MA:'23/08/1961'} /* Fase 11 · Brief 01b */ /* Fase 10 · Rediseño · Brief 13b (corrección 2): fechas de arranque (OB_NAC); la de {p2} es nac2raw */
   } /* Fase 11 · Brief 01: salen PROFILES.martha y PROFILES.laura; solo queda Sonia */
 };
 /* Fase 10 · Brief 15: cuarto camino, "Tu propia historia". Arranca sin nombres, fechas, relaciones, EPS ni trámites: todo lo
@@ -317,16 +317,16 @@ var CARDS0 = [
   /* Fase 10 · Brief 01: sinCupo es una regla fija por trámite para "No hubo cita" (true → ped.nueva, false → slotsWgt()).
      Queda en la tarjeta para cambiarla después por el cálculo real con la vigencia. vence = la fecha que ya usa el prototipo. */
   {k:'ped', t:'{t1}', frase:'el control de {p1}', fraseCorta:'el control', /* Fase 10 · Brief 07: frase = cómo lo nombra el saludo; 08f: fraseCorta = sin la persona, solo al agrupar */ av:'SF', c:'var(--sofia)', st:'oculto', ord:3,
-   sub:'{p1} · Agendar la cita', pill:'Pendiente', pc:'pendiente', sinCupo:true, vence:'10 de noviembre'}, /* Fase 11 · Brief 01b */ /* Fase 12 · Brief 08A: sale «Urgente»; lo urgente es la cirugía */
+   sub:'{p1} · Agendar la cita', pill:'Pendiente', pc:'pendiente', sinCupo:true, vence:'8 de diciembre'}, /* Fase 11 · Brief 01b */ /* Fase 12 · Brief 08A: sale «Urgente»; lo urgente es la cirugía */
   {k:'cir', t:'{t2}', frase:'la autorización de {p3}', fraseCorta:'la autorización', av:'MA', c:'var(--marta)', st:'oculto', ord:1, /* Fase 11 · Brief 01b */
    sub:'{p3} · Radicar la autorización', /* Fase 12 · Brief 07c: la misma línea del hilo y del lienzo */ pill:'Urgente', pc:'urgente'}, /* Fase 12 · Brief 08A: primera y urgente (marco F01) */
   {k:'med', t:'{t3}', frase:'la entrega del {t3n} de {p3}', fraseCorta:'la entrega del {t3n}', av:'MA', c:'var(--marta)', st:'oculto', ord:2, /* Fase 11 · Brief 01b */ /* Fase 8 · Coherencia: med solo se revela al conectar correo en obFinish(), como ped/cir */
-   sub:'{qmed} · Reclamar la entrega 2 de 3', /* Fase 12 · Brief 08A */ pill:'Pendiente', pc:'pendiente', lim:'18 de noviembre',
-   ultEntrega:'9 de octubre', diasEntrega:30}, /* Fase 11 · Brief 03: datos de la ficha para calcular los días de pastillas (diasMed) */ /* Fase 10 · Brief 06: lim = fecha límite para en30() y «Sin agendar» (Fase 11 · Brief 05) */
+   sub:'{qmed} · Reclamar la entrega 2 de 3', /* Fase 12 · Brief 08A */ pill:'Pendiente', pc:'pendiente', lim:'16 de diciembre',
+   ultEntrega:'6 de noviembre', diasEntrega:30}, /* Fase 11 · Brief 03: datos de la ficha para calcular los días de pastillas (diasMed) */ /* Fase 10 · Brief 06: lim = fecha límite para en30() y «Sin agendar» (Fase 11 · Brief 05) */
   {k:'lip', t:'{lab}', frase:'la toma del {labl} de {p3}', fraseCorta:'la toma del {labl}', av:'MA', c:'var(--marta)', st:'oculto', ord:4,
-   sub:'{p3} · Agendar la toma', pill:'Pendiente', pc:'pendiente', sinCupo:false, vence:'8 de diciembre'}, /* Fase 11 · Brief 01b: de Marta; vigencia de 60 días desde el 9 oct */
+   sub:'{p3} · Agendar la toma', pill:'Pendiente', pc:'pendiente', sinCupo:false, vence:'5 de enero'}, /* Fase 11 · Brief 01b: de Marta; vigencia de 60 días desde el 9 oct */
   {k:'ter', t:'{tv}', frase:'la orden de {tvl} de {p2}', fraseCorta:'la orden de {tvl}', fraseCita:'la {tvc} de {p2}', /* Fase 12 · Brief 08Ad: fraseCita = cómo se nombra con cita hoy, mañana o por confirmar */ av:'MT', c:'var(--mateo)', st:'oculto', ord:5, /* Fase 11 · Brief 01b: de Mateo */
-   sub:'{p2} · Agendar antes del 18 dic', pill:'Pendiente', pc:'pendiente', lim:'18 de diciembre'}, /* Fase 10 · Brief 06: se revela en obFinish() como ped */
+   sub:'{p2} · Agendar antes del 18 dic', pill:'Pendiente', pc:'pendiente', lim:'15 de enero'}, /* Fase 10 · Brief 06: se revela en obFinish() como ped */
   /* Fase 10 · Brief 02: control A que nace de med.control (arquetipo C → crea una cita A). Oculto hasta entonces */
   {k:'ctl', t:'Control para renovar {t3n}', frase:'el control de {p3} para renovar el {t3n}', fraseCorta:'el control para renovar el {t3n}', av:'MA', c:'var(--marta)', st:'oculto', ord:6, /* Fase 11 · Brief 01b */
    sub:'{qmed} · Agendar el control', pill:'Pendiente', pc:'pendiente'},
@@ -342,18 +342,22 @@ var appVacia=false;
 function card(k){ for(var i=0;i<CARDS.length;i++) if(CARDS[i].k===k) return CARDS[i]; return null; }
 /* Fase 10 · Brief 06 · regla de los 30 días: Inicio, la mascota y los avisos solo muestran lo que vence (lim/vence) o se puede
    empezar (desde) en 30 días o menos, o lo que no tiene fecha. Hoy en la historia es el viernes 6 de noviembre de 2026 (Fase 11 · Brief 01b). */
-var HOY_SIM=new Date(2026,10,6), MESNUM={enero:0,febrero:1,marzo:2,abril:3,mayo:4,junio:5,julio:6,agosto:7,septiembre:8,octubre:9,noviembre:10,diciembre:11};
+var HOY_SIM=new Date(2026,11,4), MESNUM={enero:0,febrero:1,marzo:2,abril:3,mayo:4,junio:5,julio:6,agosto:7,septiembre:8,octubre:9,noviembre:10,diciembre:11}; /* Fase 12 · Brief 11: historia +28 días (hoy = vie 4 dic) */
+/* Fase 12 · Brief 11: la fecha de un evento de la historia. Enero a agosto son de 2027 y septiembre a diciembre de 2026.
+   mes = nombre largo («enero») o número (0–11); el día puede pasarse del mes (new Date lo corre). MES_HOY = el mes de la cuadrícula */
+function fechaHistoria(dia, mes){ var m=typeof mes==='number' ? mes : MESNUM[mes]; return new Date(m<=7 ? 2027 : 2026, m, dia); }
+var MES_HOY=Object.keys(MESNUM)[HOY_SIM.getMonth()];
 /* Fase 11 · Brief 03: días de pastillas = entrega anterior + días que cubre − hoy (con la historia, 2). Token {dmed} en fx() */
 function diasMed(hoy){ /* Fase 11 · simular la tercera entrega: hoy (opcional) = la fecha del reloj del trámite; sin ella, HOY_SIM */
   hoy=hoy||HOY_SIM;
   var c=card('med'), m=c && /^(\d+) de (\w+)/.exec(c.ultEntrega||''); if(!m) return 0;
-  var fin=new Date(HOY_SIM.getFullYear(), MESNUM[m[2]], +m[1]+c.diasEntrega);
+  var fin=fechaHistoria(+m[1]+c.diasEntrega, m[2]); /* Fase 12 · Brief 11 */
   return Math.round((fin-hoy)/864e5);
 }
 function hoyTexto(){ return HOY_SIM.getDate()+' de '+Object.keys(MESNUM)[HOY_SIM.getMonth()]; }
 function fechaLim(c){ return fx(c.lim||c.vence||c.desde||''); }
 function diasA(txt){ var m=(txt||'').match(/(\d{1,2}) de (\w+)/); if(!m || !(m[2] in MESNUM)) return null;
-  return Math.round((new Date(2026,MESNUM[m[2]],parseInt(m[1],10))-HOY_SIM)/864e5); }
+  return Math.round((fechaHistoria(parseInt(m[1],10), m[2])-HOY_SIM)/864e5); } /* Fase 12 · Brief 11: antes 2026 fijo */
 function en30(c){ var d=diasA(fechaLim(c)); return d===null || d<=30; }
 /* Fase 10 · Brief 03 · lo que se respondió en la detección de personas (DETECT, ver onboarding). Mientras no se
    haya confirmado (detOk), nadie queda fuera.
@@ -799,33 +803,33 @@ var TINTVAR={MT:'mateo', SF:'sofia', SO:'sonia', MA:'marta'}; /* Fase 10 · Redi
 /* Fase 10 · Rediseño · Brief 09: se quita AV_MAP (apuntaba a las variantes oscuras del avatar); todo usa PCOL */
 /* Nivel Episodio: la consulta de la que salió cada documento */
 var EPIS=[
-  {id:'urg', t:'Urgencias',              s:'{hosp2} · {docu}',        d:'19 de septiembre', dcorta:'19/09/26' /* Fase 11 · Brief 01b: fechas de la ficha */ /* Fase 10 · Brief 08b */, p:'{wurg}'},
-  {id:'ort', t:'{ep2t}',  s:'{hosp} · {doc3}', d:'7 de octubre', dcorta:'07/10/26', p:'{wort}'},
-  {id:'ctr', t:'{t1}',     s:'{sede1} · {docms}',  d:'8 de octubre', dcorta:'08/10/26', p:'{wctr}'},
-  {id:'hta', t:'{ep4t}',s:'{eps} · medicina general',     d:'9 de octubre', dcorta:'09/10/26', p:'{whta}'},
-  {id:'mg',  t:'Consulta de medicina general', s:'{sede1} · {doc2}', d:'13 de octubre', dcorta:'13/10/26', p:'SO'}, /* Fase 11 · Brief 01b: la consulta de Sonia, cerrada; no crea trámites ni avisos */
-  {id:'fon', t:'{ep5t}',  s:'{eps} · {docv}',      d:'18 de junio', dcorta:'18/06/26', p:'{wfon}'},
-  {id:'pro', t:'{eppro}', s:'{sede1} · Dra. Paula Rincón', d:'29 de octubre', dcorta:'29/10/26', p:'{wt1}', demo:1}, /* Fase 11 · Brief 01b: corrida con HOY_SIM */ /* Fase 10 · Brief 16: solo tiene documentos en la propia historia */
+  {id:'urg', t:'Urgencias',              s:'{hosp2} · {docu}',        d:'17 de octubre', dcorta:'17/10/26' /* Fase 11 · Brief 01b: fechas de la ficha */ /* Fase 10 · Brief 08b */, p:'{wurg}'},
+  {id:'ort', t:'{ep2t}',  s:'{hosp} · {doc3}', d:'4 de noviembre', dcorta:'04/11/26', p:'{wort}'},
+  {id:'ctr', t:'{t1}',     s:'{sede1} · {docms}',  d:'5 de noviembre', dcorta:'05/11/26', p:'{wctr}'},
+  {id:'hta', t:'{ep4t}',s:'{eps} · medicina general',     d:'6 de noviembre', dcorta:'06/11/26', p:'{whta}'},
+  {id:'mg',  t:'Consulta de medicina general', s:'{sede1} · {doc2}', d:'10 de noviembre', dcorta:'10/11/26', p:'SO'}, /* Fase 11 · Brief 01b: la consulta de Sonia, cerrada; no crea trámites ni avisos */
+  {id:'fon', t:'{ep5t}',  s:'{eps} · {docv}',      d:'16 de julio', dcorta:'16/07/26', p:'{wfon}'},
+  {id:'pro', t:'{eppro}', s:'{sede1} · Dra. Paula Rincón', d:'26 de noviembre', dcorta:'26/11/26', p:'{wt1}', demo:1}, /* Fase 11 · Brief 01b: corrida con HOY_SIM */ /* Fase 10 · Brief 16: solo tiene documentos en la propia historia */
   {id:'na',  t:'Sin consulta asociada',  s:'Documentos que trajiste por tu cuenta', d:'', p:null}
 ];
 var DOCS=[
   {ep:'urg', t:'{du1}',        s:'Resumen de la atención · 3 hojas', p:'{wurg}', ty:'soporte', pag:3,
    rel:'De esta atención salieron también el {du2b} y la {du3b}.'}, /* Fase 10 · Brief 04: nombra los documentos en vez de contarlos */
-  {ep:'urg', t:'{du2}',        s:'Muñeca derecha · 19 de septiembre', /* Fase 11 · Brief 01b */ p:'{wurg}', ty:'resultado', pag:1, cat:'res',
+  {ep:'urg', t:'{du2}',        s:'Muñeca derecha · 17 de octubre', /* Fase 11 · Brief 01b */ p:'{wurg}', ty:'resultado', pag:1, cat:'res',
    rel:'Responde a la orden que salió de la consulta de urgencias. El trámite se cerró cuando llegó este resultado.'},
-  {ep:'urg', t:'{du3}',s:'Aprobada el 23 de septiembre',        p:'{wurg}', ty:'autorizacion', pill:['Completado','completo'],
+  {ep:'urg', t:'{du3}',s:'Aprobada el 21 de octubre',        p:'{wurg}', ty:'autorizacion', pill:['Completado','completo'],
    rel:'{eps} la aprobó con la epicrisis de urgencias como soporte.'},
-  {ep:'ort', t:'Orden de {t2x}',  s:'{doc3} · 7 de octubre',     p:'{wort}', ty:'orden', pag:1, cat:'ord', th:'cir'},
-  {ep:'ort', t:'Historia clínica, 7 de octubre',       s:'7 de octubre · 2 hojas',  p:'{wort}', ty:'soporte', pag:2, /* Fase 8 · Yifrah #1/#2: nombre lleva fecha, ya no coincide con el subtítulo auto de tipoDoc() */
+  {ep:'ort', t:'Orden de {t2x}',  s:'{doc3} · 4 de noviembre',     p:'{wort}', ty:'orden', pag:1, cat:'ord', th:'cir'},
+  {ep:'ort', t:'Historia clínica, 4 de noviembre',       s:'4 de noviembre · 2 hojas',  p:'{wort}', ty:'soporte', pag:2, /* Fase 8 · Yifrah #1/#2: nombre lleva fecha, ya no coincide con el subtítulo auto de tipoDoc() */
    rel:'La adjunté a la solicitud de autorización de la {t2x}. Es el documento que {eps} exigía.', relth:'cir'},
   {ep:'ort', t:'Autorización de {t2x}',       s:'',                                p:'{wort}', ty:'autorizacion', dyn:'cir', th:'cir'},
-  {ep:'ort', t:'Exámenes previos a la {t2x}', s:'Resultado · 16 de octubre',        p:'{wort}', ty:'resultado', pag:1, cat:'res', lab:true,
+  {ep:'ort', t:'Exámenes previos a la {t2x}', s:'Resultado · 13 de noviembre',        p:'{wort}', ty:'resultado', pag:1, cat:'res', lab:true,
    rel:'Lo pidió el {doc3} en la misma consulta, como examen previo a la {t2x}.', relth:'cir'},
-  {ep:'ctr', t:'Orden de {t1l}',   s:'{docms} · 8 de octubre',     p:'{wctr}', ty:'orden', cat:'ord', pill:['Vigente','espera'], th:'ped'},
+  {ep:'ctr', t:'Orden de {t1l}',   s:'{docms} · 5 de noviembre',     p:'{wctr}', ty:'orden', cat:'ord', pill:['Vigente','espera'], th:'ped'},
   /* Fase 11 · Brief 14b: la orden de {labl} es de papel; ya no está en DOCS, nace al escanearla (ver lipDoc en el guardado del escaneo) */
-  {ep:'hta', t:'Fórmula médica {t3}',  s:'3 entregas · la última en diciembre', p:'{whta}', ty:'orden', cat:'med', pill:['En curso','espera'], th:'med'},
-  {ep:'fon', t:'Orden de {tvl}', s:'{docv} · 18 de junio',   p:'{wfon}', ty:'orden', cat:'ord', pill:['Por agendar','pendiente'], go:'G2'}, /* Fase 10 · Brief 06: "Por agendar" */
-  {ep:'mg',  t:'Historia clínica, 13 de octubre', s:'13 de octubre · 1 hoja', p:'SO', ty:'soporte', pag:1,
+  {ep:'hta', t:'Fórmula médica {t3}',  s:'3 entregas · la última en enero', p:'{whta}', ty:'orden', cat:'med', pill:['En curso','espera'], th:'med'},
+  {ep:'fon', t:'Orden de {tvl}', s:'{docv} · 16 de julio',   p:'{wfon}', ty:'orden', cat:'ord', pill:['Por agendar','pendiente'], go:'G2'}, /* Fase 10 · Brief 06: "Por agendar" */
+  {ep:'mg',  t:'Historia clínica, 10 de noviembre', s:'10 de noviembre · 1 hoja', p:'SO', ty:'soporte', pag:1,
    rel:'Chequeo de rutina. No dejó órdenes pendientes.'}, /* Fase 11 · Brief 01b */
   {ep:'na',  t:'Carné de vacunación',           s:'{p1} · actualizado en junio',    p:'{wna}', ty:'certificado', pag:1,
    rel:'No salió de ninguna consulta: lo escaneaste tú. Te lo recuerdo cuando hay un {t1l}.'}
@@ -1304,8 +1308,8 @@ function openDocSheet(ix){
 /* Fase 12 · Brief 06 (A): «Ver qué se envió» de D3 (cual='queja') y de E3 (cual='recon'): la misma hoja, con lo de cada envío */
 var DOCS_ENVIO={
   queja:{t:'Lo que envié a la Supersalud', s:'Por su portal · radicado SNS-84417', sol:'Queja contra {eps}: no respondió la autorización a tiempo',
-    adj:function(){ return '<div class="sh-caja"><span class="sh-tx"><b>Radicado #45892</b> · autorización radicada el 6 de noviembre</span></div>'+
-      '<div class="sh-caja"><span class="sh-tx"><b>Plazo vencido</b> · {eps} tenía hasta el 13 de noviembre</span></div>'; }},
+    adj:function(){ return '<div class="sh-caja"><span class="sh-tx"><b>Radicado #45892</b> · autorización radicada el 4 de diciembre</span></div>'+
+      '<div class="sh-caja"><span class="sh-tx"><b>Plazo vencido</b> · {eps} tenía hasta el 14 de diciembre</span></div>'; }},
   recon:{t:'Lo que envié a {eps}', s:'Por su portal · radicado RC-3391', sol:'Reconsideración de la autorización de {t2x} para {p3}',
     adj:function(){ var h=cirAdj()[1]; return '<div class="exlist">'+cirDocRow(h.ix, 'Justificación médica', h.t, true)+'</div>'; }}
 };
@@ -1654,12 +1658,16 @@ function renderConf(){
 var DOWFULL={Lun:'Lunes',Mar:'Martes','Mié':'Miércoles',Jue:'Jueves',Vie:'Viernes','Sáb':'Sábado',Dom:'Domingo'};
 /* el formato de c.when siempre es "Dow DD mes · hora" (mismo que arman slotHTML/horasWgt) */
 function calDay(when){ var m=when.match(/(\d{1,2})/); return m?parseInt(m[1],10):0; }
+/* Fase 12 · Brief 11b: la clave «mes-día» de la cuadrícula («11-17» = 17 de diciembre). Sin mes en el when, el de hoy (MES_HOY) */
+function calClave(when){ var m=(when||'').match(/(\d{1,2})(?: ([a-z]{3}))?/); if(!m) return null; return MESNUM[MESFULL[m[2]]||MES_HOY]+'-'+parseInt(m[1],10); }
+/* Fase 12 · Brief 11b: un salto al Calendario (comprobante, «Ver en el calendario») elige ese día y abre su mes */
+function calIr(when){ var k=calClave(when); calDaySel=k; if(k) calMes=+k.split('-')[0]; }
 /* Fase 10 · Brief 01: QLLEVAR se divide en tres grupos (En tu celular / Llévalo en físico / Preparación) con los mismos textos.
    doc = qué documento de DOCS abre "Para mostrar" (ver DOCREF); ayuno = horas, para decir desde qué hora no comer. */
 var QLLEVAR={
-  ped:{cel:[{t:'Orden médica del 8 de octubre', doc:'ped'},{t:'{carne} de {p1}', doc:'carne'}], fis:['Documento de identidad'], prep:[]},
-  lip:{cel:[{t:'Orden de laboratorio del 9 de octubre', doc:'lip'}], fis:['Documento de identidad'], prep:[{t:'Ir en ayunas de 12 horas', ayuno:12}]},
-  ter:{cel:[{t:'Orden de terapias vigente hasta el 18 de diciembre', doc:'ter'}], /* Fase 11 · Brief 01b: sale el carné de Sofía */ fis:['Ropa cómoda para la sesión'], prep:[]},
+  ped:{cel:[{t:'Orden médica del 5 de noviembre', doc:'ped'},{t:'{carne} de {p1}', doc:'carne'}], fis:['Documento de identidad'], prep:[]},
+  lip:{cel:[{t:'Orden de laboratorio del 6 de noviembre', doc:'lip'}], fis:['Documento de identidad'], prep:[{t:'Ir en ayunas de 12 horas', ayuno:12}]},
+  ter:{cel:[{t:'Orden de terapias vigente hasta el 15 de enero', doc:'ter'}], /* Fase 11 · Brief 01b: sale el carné de Sofía */ fis:['Ropa cómoda para la sesión'], prep:[]},
   med:{cel:[], fis:['Fórmula médica impresa','Documento de identidad'], prep:[]},
   /* Fase 10 · Brief 02 */
   /* Fase 12 · Brief 05 (A): textos del marco 11 y la preparación que pide la orden (nota). mostrar = lo que va en «Para mostrar» el día (marco 12) */
@@ -1695,10 +1703,10 @@ var CITA={ ped:{tipo:'A', de:'el control de {p1}', cierre:'el control de {p1}'},
 /* Fase 10 · Brief 02: el trámite es de la dueña de la cuenta (Fase 11 · Brief 01b: {qmed} es {p3}, así que med y ctl no lo son) */
 var PASOS_B_L=['Orden','Toma','Resultado']; /* Fase 11 · Brief 14: el examen tiene tres pasos (sale «Resuelto») */
 var CIR_PASOS=['Radicada','En revisión','Aprobada']; /* Fase 12 · Brief 05 (A): la barra del radicado, como en el lienzo */
-var CIR_APROB=['10 de noviembre','10 nov','Martes, 10 de noviembre']; /* Fase 12 · Brief 05 (A): la aprobación del camino principal (ver cir.simAprobada). (B): la fecha larga, para la notificación */
+var CIR_APROB=['9 de diciembre','9 dic','Miércoles, 9 de diciembre']; /* Fase 12 · Brief 05 (A): la aprobación del camino principal (ver cir.simAprobada). (B): la fecha larga, para la notificación */
 /* Fase 12 · Brief 06 (A): ramas D (se estanca el sáb 14, después del plazo del 13) y E (la niegan el mar 10). Las dos se aprueban
    el mar 17, antes de las fechas de cirugía (18 y 20). [3] sirve para contar los días desde la radicación (HOY_SIM) */
-var CIR_APROB2=['17 de noviembre','17 nov','Martes, 17 de noviembre', new Date(2026,10,17)];
+var CIR_APROB2=['16 de diciembre','16 dic','Miércoles, 16 de diciembre', new Date(2026,11,16)];
 function cirAprob(c){ return c && c.pill==='Radicado' ? CIR_APROB : CIR_APROB2; }
 /* Fase 11 · stepper en cada cambio de paso: el mismo .stepper + .step-lbl de la autorización. cur = índice del paso actual (.now/.on);
    los anteriores llevan check y los siguientes su número. Solo va en el mensaje del cambio de paso, nunca fijo arriba del hilo */
@@ -1741,7 +1749,7 @@ function medAvisoHTML(n, recibida, hoy){ /* Fase 11 · simular la tercera entreg
   }
   var ord=ORDINAL[n-1]||'';
   if(!recibida) return '<div class="wgt-t">Ya puedes reclamar la '+ord+' entrega</div><div class="ent-dots" aria-hidden="true">'+dots+'</div>'+
-    '<div class="wgt-d">Entrega '+n+' de 3. A {p3} le quedan '+(hoy ? diasMed(hoy) : '{dmed}')+' días de pastillas. Disponible en {far1}.</div>'+ /* {dmed} = diasMed() */
+    '<div class="wgt-d">Entrega '+n+' de 3. A {p3} '+(hoy && diasMed(hoy)===1 ? 'le queda 1 día' : 'le quedan '+(hoy ? diasMed(hoy) : '{dmed}')+' días')+' de pastillas. Disponible en {far1}.</div>'+ /* {dmed} = diasMed() */ /* Fase 12 · Brief 11: el 2 ene le queda 1 día; singular */
     '<button type="button" class="btn-p" data-act="med.reclamar">Marcar como reclamada</button>';
   var c=card('med'), sig=c && c.entrega ? c.entrega.dia+' de '+c.entrega.mesTexto : '';
   return '<div class="wgt-t">'+cap1(ord)+' entrega recibida</div><div class="ent-dots" aria-hidden="true">'+dots+'</div>'+
@@ -1784,14 +1792,14 @@ function proPreparar(){
   if(nino) V.carne='Carné de vacunación';
   var de = tuyo ? 'tu {t1l}' : 'el {t1l} de '+pt, quien = tuyo ? '{ru}' : pt;
   CITA.ped.de=de; CITA.ped.cierre=de;
-  QLLEVAR.ped={cel:[{t:'Orden médica del 29 de octubre', doc:'ped'}].concat(nino ? [{t:tuyo ? 'Tu carné de vacunación' : '{carne} de '+pt, doc:'carne'}] : []),
+  QLLEVAR.ped={cel:[{t:'Orden médica del 26 de noviembre', doc:'ped'}].concat(nino ? [{t:tuyo ? 'Tu carné de vacunación' : '{carne} de '+pt, doc:'carne'}] : []),
     fis:['Documento de identidad'], prep:[]};
   var c=card('ped');
   c.av=slot; c.c = 'var(--'+OB_VAR[slot]+')'; /* Fase 10 · Brief 18: el color de la persona del control */
   c.frase=de; c.fraseCorta = tuyo ? null : 'el {t1l}';
-  c.sub=quien+' · Agendar la cita'; c.pill='Pendiente'; c.pc='pendiente'; c.sinCupo=false; c.vence='28 de noviembre'; /* Fase 11 · Brief 01b */
-  THREADS.ped.p=quien; THREADS.ped.sub=quien+' · <em class="plazo">Vence el 28 de noviembre</em>'; /* Fase 12 · Brief 05 (A): el plazo en negrilla, sin rojo */
-  proPend={ep:'pro', t:'Orden de {t1l}', s:'Dra. Paula Rincón · 29 de octubre', p:'{wt1}', ty:'orden', cat:'ord', th:'ped', pag:1, demo:1};
+  c.sub=quien+' · Agendar la cita'; c.pill='Pendiente'; c.pc='pendiente'; c.sinCupo=false; c.vence='26 de diciembre'; /* Fase 11 · Brief 01b */
+  THREADS.ped.p=quien; THREADS.ped.sub=quien+' · <em class="plazo">Vence el 26 de diciembre</em>'; /* Fase 12 · Brief 05 (A): el plazo en negrilla, sin rojo */
+  proPend={ep:'pro', t:'Orden de {t1l}', s:'Dra. Paula Rincón · 26 de noviembre', p:'{wt1}', ty:'orden', cat:'ord', th:'ped', pag:1, demo:1};
   return proPend;
 }
 /* al guardar "Lo que encontré": la orden entra a la Bóveda y el control a Inicio (si su persona está en la familia) */
@@ -1809,7 +1817,7 @@ function proInvita(){
     {who:'t', wgt:'<button type="button" class="btn-s" data-act="pro.otra">Ver otra historia</button>'}];
 }
 function proIntro(){
-  return [{who:'t', wgt:'<div class="wgt-t">'+(esTuyo('ped') ? 'La orden de tu {t1l} vence el 28 de noviembre' : 'La orden del {t1l} de '+proP()+' vence el 28 de noviembre') /* Fase 10 · Brief 18 */+'</div>'+
+  return [{who:'t', wgt:'<div class="wgt-t">'+(esTuyo('ped') ? 'La orden de tu {t1l} vence el 26 de diciembre' : 'La orden del {t1l} de '+proP()+' vence el 26 de diciembre') /* Fase 10 · Brief 18 */+'</div>'+
     '<div class="wgt-d">Puedo buscarte horarios en {eps} ahora mismo.</div>'+
     '<button type="button" class="btn-p" data-act="ped.agendar">Agendar cita</button>'}]; /* Fase 10 · Brief 21: "Tengo un problema" pasa al chip fijo */
 }
@@ -1833,7 +1841,7 @@ function horaMas(h, min){
 /* "Lun 9 nov · 3:00 p.m." → "lunes 9 de noviembre" */
 /* Fase 10 · Brief 02b: el mes sale de c.when (antes "de septiembre" iba fijo) */
 var MESFULL={ene:'enero',feb:'febrero',mar:'marzo',abr:'abril',may:'mayo',jun:'junio',jul:'julio',ago:'agosto',sep:'septiembre',oct:'octubre',nov:'noviembre',dic:'diciembre'};
-function fechaCita(c){ var d=((c&&c.when)||'').split(' · ')[0].split(' '); return (DOWFULL[d[0]]||d[0]||'').toLowerCase()+' '+(d[1]||'')+' de '+(MESFULL[d[2]]||'noviembre'); } /* Fase 11 · Brief 01b */
+function fechaCita(c){ var d=((c&&c.when)||'').split(' · ')[0].split(' '); return (DOWFULL[d[0]]||d[0]||'').toLowerCase()+' '+(d[1]||'')+' de '+(MESFULL[d[2]]||MES_HOY); } /* Fase 11 · Brief 01b */ /* Fase 12 · Brief 11: sin mes, el de hoy */
 function renderCalendario(){
   /* Fase 8 · Esqueleto 2: el chip "Ver:" también filtra Calendario, citas y entrega de medicamentos */
   var okFam = function(c){ return personaVisible(c) && (bovPerson==='all' || fx(c.av)===bovPerson); }; /* Fase 10 · Brief 03 */
@@ -1841,28 +1849,40 @@ function renderCalendario(){
   var citas = CARDS.filter(function(c){ return (c.st==='encurso' || c.st==='resuelto' || c.st==='esperando') && c.when && okFam(c); });
   citas.sort(function(a,b){ return calDay(a.when)-calDay(b.when); });
   var byDay={};
-  citas.forEach(function(c){ byDay[calDay(c.when)]=c; });
+  citas.forEach(function(c){ byDay[calClave(c.when)]=c; }); /* Fase 12 · Brief 11b: por mes y día */
   /* Fase 11 · Brief 05 (A): punto de la entrega por reclamar en su fecha límite, en el color de la persona */
-  var mc0=card('med'), ml0=mc0 && (mc0.st==='accionable' || mc0.st==='trabado') && okFam(mc0) && fechaLim(mc0).match(/(\d{1,2}) de noviembre/);
-  if(ml0 && !byDay[+ml0[1]]) byDay[+ml0[1]]=mc0;
-  var gridH='';
-  CAL_MES.forEach(function(d){ /* Fase 11 · Brief 01b: noviembre, del lunes 2 al miércoles 18. Fase 12 · Brief 05 (B): hasta el 30, para que quepan las fechas de la cirugía (CAL_DIAS sigue en el selector de días) */
-    var c=byDay[d];
+  var mc0=card('med'), ml0=mc0 && (mc0.st==='accionable' || mc0.st==='trabado') && okFam(mc0) && fechaLim(mc0).match(/(\d{1,2}) de (\w+)/);
+  if(ml0 && (ml0[2] in MESNUM) && !byDay[MESNUM[ml0[2]]+'-'+(+ml0[1])]) byDay[MESNUM[ml0[2]]+'-'+(+ml0[1])]=mc0; /* Fase 12 · Brief 11b: en su mes, sea cual sea */
+  /* Fase 12 · Brief 11b: la tercera entrega (ya reclamada la 2) también tiene punto en su día, con el color de la persona */
+  var mcE=card('med'), entK = mcE && mcE.st==='encurso' && mcE.entrega && okFam(mcE) ? MESNUM[mcE.entrega.mesTexto]+'-'+mcE.entrega.dia : null;
+  if(entK && !byDay[entK]) byDay[entK]=mcE;
+  /* Fase 12 · Brief 11b: la cuadrícula se arma desde calMes: celdas vacías hasta el día de la semana del 1 y todos los días del mes.
+     Las vacías siguen como en el Brief 11 (.off, sin número, sin foco, aria-hidden). Gris y «hoy» solo en el mes de hoy */
+  var esHoyMes = calMes===HOY_SIM.getMonth(), nDias=fechaHistoria(0, calMes+1).getDate(), vacias=(fechaHistoria(1, calMes).getDay()+6)%7, gridH='';
+  for(var cv=0; cv<vacias; cv++) gridH+='<div class="cal-d off" aria-hidden="true"></div>';
+  var diasMes=[]; for(var dm=1; dm<=nDias; dm++) diasMes.push(dm);
+  diasMes.forEach(function(d){ var dk=calMes+'-'+d; /* Fase 12 · Brief 11b: antes CAL_MES */ /* Fase 11 · Brief 01b: noviembre, del lunes 2 al miércoles 18. Fase 12 · Brief 05 (B): hasta el 30, para que quepan las fechas de la cirugía (CAL_DIAS sigue en el selector de días) */
+    var c=byDay[dk];
     if(c){
       /* Fase 10 · Rediseño · Brief 09: punto y borde del calendario con el color de la persona (PCOL), ya no la variante oscura */
       var col=PCOL[fx(c.av)]||c.c||'var(--r-borde)';
       /* Fase 10 · Brief 06: tocar el día filtra la lista a las citas de ese día (antes abría el detalle directo) */
       /* Fase 10 · Rediseño · Brief 11: el color de la persona va en --pc; el CSS pinta borde y punto (el día elegido pierde el borde) */
-      gridH += '<button type="button" class="cal-d cita'+(d===calDaySel?' sel-d':'')+'" data-calday="'+d+'" aria-pressed="'+(d===calDaySel)+'" style="--pc:'+col+'">'+d+'<span class="cdot"></span></button>'; /* Fase 10 · Brief 14 (corrección): sin ✓; el día conserva borde y punto */
-    } else if(d<HOY_SIM.getDate()){
+      gridH += '<button type="button" class="cal-d cita'+(dk===calDaySel?' sel-d':'')+'" data-calday="'+dk+'" aria-pressed="'+(dk===calDaySel)+'" style="--pc:'+col+'">'+d+'<span class="cdot"></span></button>'; /* Fase 10 · Brief 14 (corrección): sin ✓; el día conserva borde y punto */
+    } else if(esHoyMes && d<HOY_SIM.getDate()){ /* Fase 12 · Brief 11b: gris y hoy solo en el mes de hoy */
       gridH += '<div class="cal-d off">'+d+'</div>';
-    } else if(d===HOY_SIM.getDate()){
+    } else if(esHoyMes && d===HOY_SIM.getDate()){
       gridH += '<div class="cal-d today">'+d+'</div>';
     } else {
       gridH += '<div class="cal-d">'+d+'</div>';
     }
   });
   var calDays=document.getElementById('calDays'); if(calDays) calDays.innerHTML=gridH;
+  /* Fase 12 · Brief 11b: el rótulo del mes (aria-live) y las flechas; en el borde del rango la que no lleva a nada se oculta */
+  var calM=document.getElementById('calMesLbl'), mesN=MESES[calMes]; if(calM) calM.textContent=mesN.charAt(0).toUpperCase()+mesN.slice(1)+' '+fechaHistoria(1, calMes).getFullYear();
+  var calAnt=document.getElementById('calAnt'), calSig=document.getElementById('calSig');
+  if(calAnt) calAnt.hidden = calMes===HOY_SIM.getMonth();
+  if(calSig) calSig.hidden = calMes===calMesSig(HOY_SIM.getMonth());
 
   var mc=card('med'), showEntrega = mc && mc.st==='encurso' && mc.entrega && okFam(mc);
   /* Fase 11 · Brief 05 (A): mientras no se reclama, la entrega es un evento en su fecha límite (lim), con punto en la cuadrícula.
@@ -1873,14 +1893,15 @@ function renderCalendario(){
     if(mm && mm[2] in MESNUM) medEv={day:+mm[1], mes:mm[2], n:(/entrega (\d+)/i.exec(fx(mc.sub))||[])[1]};
   }
   /* Fase 10 · Brief 06: con un día elegido, la lista muestra solo sus citas */
-  if(calDaySel!==null){ citas=citas.filter(function(c){ return calDay(c.when)===calDaySel; }); showEntrega=false;
-    if(medEv && !(medEv.mes==='noviembre' && medEv.day===calDaySel)) medEv=null; }
+  if(calDaySel!==null){ citas=citas.filter(function(c){ return calClave(c.when)===calDaySel; }); /* Fase 12 · Brief 11b: la clave con mes */
+    showEntrega = showEntrega && MESNUM[mc.entrega.mesTexto]+'-'+mc.entrega.dia===calDaySel; /* Fase 12 · Brief 11b: tocar el día de la entrega la muestra */
+    if(medEv && MESNUM[medEv.mes]+'-'+medEv.day!==calDaySel) medEv=null; }
   var listH = calDaySel!==null ? '<button type="button" class="link-u cal-all" data-calday="all">Ver todas las citas</button>' : '';
   /* Fase 11 · Brief 05 (A): la fecha de cada evento, antes repetida con su estilo inline en citas y entrega.
      Brief 05 (ajuste): sin estilo inline; .cal-fecha pone 8 hasta su tarjeta y 16 desde el día anterior */
   var fechaP=function(t){ return '<p class="cal-fecha">'+t+'</p>'; };
   /* Fase 12 · Brief 09B: encabezados cortos y todos iguales, como el lienzo («Lun 9 nov», «Vie 4 dic»); el día de la semana sale de la fecha */
-  var fechaCorta=function(dia, mesLargo){ var m=MESNUM[mesLargo]; return ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][new Date(HOY_SIM.getFullYear(), m, dia).getDay()]+' '+dia+' '+MESCORTO[m]; };
+  var fechaCorta=function(dia, mesLargo){ var m=MESNUM[mesLargo]; return ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][fechaHistoria(dia, m).getDay()]+' '+dia+' '+MESCORTO[m]; }; /* Fase 12 · Brief 11: el año sale de fechaHistoria */
   if(!citas.length && !showEntrega && !medEv){
     listH+='<p style="font-size:var(--fs-cuerpo);color:var(--r-texto-2);text-align:center;padding:30px var(--esp-xl);line-height:var(--lh-cuerpo);">'+
       /* Fase 11 · Brief 05 (A): el vacío se queda corto */
@@ -1893,8 +1914,8 @@ function renderCalendario(){
       var av=fx(c.av), col=PCOL[av]||c.c||'var(--r-borde)';
       /* Fase 10 · Brief 14 (corrección): la cita toma el estilo de las filas de Inicio (lienzo 47): sin franja, tinte de la persona (--tinte, como todoRowHTML) y pill "Resuelto" en vez del ✓ */
       var tinte = TINTVAR[av] ? ' style="--tinte:var(--'+TINTVAR[av]+'-t)"' : '';
-      var mes=MESFULL[dparts[2]]||'noviembre'; /* Fase 11 · Brief 01b: el mes sale de c.when */
-      evs.push({o:MESNUM[mes]*100+(+dparts[1]), f:fechaCorta(+dparts[1], mes), h: /* Fase 12 · Brief 09B: antes «Lunes 9 de noviembre». La fecha va aparte: se escribe una vez por día (ver abajo) */
+      var mes=MESFULL[dparts[2]]||MES_HOY; /* Fase 11 · Brief 01b: el mes sale de c.when */ /* Fase 12 · Brief 11: sin mes, el de hoy */
+      evs.push({o:+fechaHistoria(+dparts[1], mes), /* Fase 12 · Brief 11: ordena por fecha (enero va después de diciembre) */ f:fechaCorta(+dparts[1], mes), h: /* Fase 12 · Brief 09B: antes «Lunes 9 de noviembre». La fecha va aparte: se escribe una vez por día (ver abajo) */
         '<button type="button" class="card cal-appt" data-go="F2" data-thread-key="'+c.k+'">'+
           '<span class="appt-in"'+tinte+'>'+
             '<span class="av" data-p="'+av+'" style="background:'+col+'">'+av+'</span>'+
@@ -1907,7 +1928,7 @@ function renderCalendario(){
     if(medEv){
       var eav=fx(mc.av), ecol=PCOL[eav]||mc.c||'var(--r-borde)';
       var etinte = TINTVAR[eav] ? ' style="--tinte:var(--'+TINTVAR[eav]+'-t)"' : '';
-      evs.push({o:MESNUM[medEv.mes]*100+medEv.day, f:fechaCorta(medEv.day, medEv.mes), h: /* Fase 12 · Brief 09B */
+      evs.push({o:+fechaHistoria(medEv.day, medEv.mes) /* Fase 12 · Brief 11 */, f:fechaCorta(medEv.day, medEv.mes), h: /* Fase 12 · Brief 09B */
         '<button type="button" class="card cal-appt" data-thread="med" data-from="cal">'+
           '<span class="appt-in"'+etinte+'>'+
             '<span class="av" data-p="'+eav+'" style="background:'+ecol+'">'+eav+'</span>'+
@@ -1919,7 +1940,7 @@ function renderCalendario(){
     /* Fase 12 · Brief 09B (ajuste): dos eventos del mismo día van bajo un solo encabezado (antes «Mié 18 nov» salía dos veces) */
     var fechaUlt='';
     evs.sort(function(a,b){ return a.o-b.o; }).forEach(function(e){ if(e.f!==fechaUlt) listH+=fechaP(e.f); fechaUlt=e.f; listH+=e.h; });
-    /* Hallazgo #6 · la entrega vive solo en la lista (no en la grilla, que sigue fija a noviembre). Fase 10 · Brief 14 (corrección 2): mismo .appt-in que las citas, con su píldora */
+    /* Hallazgo #6 · Fase 12 · Brief 11b: la entrega va en la lista y tiene punto en su día de la cuadrícula (el 2 de enero). Fase 10 · Brief 14 (corrección 2): mismo .appt-in que las citas, con su píldora */
     if(showEntrega){
       var mav=fx(mc.av), mcol=PCOL[mav]||mc.c||'var(--r-borde)';
       /* Fase 10 · Brief 14 (corrección 2): la entrega toma el mismo estilo que las citas (.cal-appt + .appt-in con --tinte), sin franja */
@@ -1942,7 +1963,11 @@ function renderCalendario(){
 /* Fase 10 · Brief 06 · todo lo que se puede agendar y no tiene cita, urgente o no, por vencimiento.
    Un trámite está en un solo lugar: con cita (encurso + when) va en la cuadrícula; sin cita, aquí.
    Fase 11 · Brief 05 (A): es la fila plegada «Sin agendar · N» al final; la entrega del medicamento ya no está aquí */
-var calDaySel=null;
+var calDaySel=null; /* Fase 12 · Brief 11b: clave «mes-día» («11-17») o null */
+/* Fase 12 · Brief 11b: el mes que se ve en el Calendario (0–11): el de hoy o el siguiente. Se conserva al cambiar de pestaña;
+   vuelve al de hoy con «Reiniciar el prototipo» y cambia cuando un salto lleva a una fecha (calIr) */
+var calMes=HOY_SIM.getMonth();
+function calMesSig(m){ return (m+1)%12; }
 var MESCORTO=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 function agendable(c){
   if(c.st!=='accionable' && c.st!=='trabado') return false;
@@ -2029,8 +2054,8 @@ var THREADS = {
   ped:{title:'{t1}', p:'{p1}', sub:'{p1} · <em class="plazo">Vence en 4 días</em>', /* Fase 12 · Brief 05 (A): el plazo en negrilla, sin rojo */ av:'{wt1}', msgs:[], started:false},
   cir:{title:'{t2}', p:'{p3}', sub:'{p3} · Radicar la autorización', /* Fase 12 · Brief 05 (A): la línea del lienzo */ av:'{wt2}', /* Fase 11 · Brief 01b */ msgs:[], started:false},
   med:{title:'{t3}', p:'{qmed}', sub:'{qmed} · fórmula de 3 entregas', av:'{wt3}', msgs:[], started:false},
-  ter:{title:'{tv}', p:'{p2}', sub:'{p2} · vigente hasta diciembre', av:'{wtv}', msgs:[], started:false},
-  lip:{title:'{lab}',p:'{p3}', sub:'{p3} · orden del 9 oct',         av:'{wlab}', msgs:[], started:false},
+  ter:{title:'{tv}', p:'{p2}', sub:'{p2} · vigente hasta enero', av:'{wtv}', msgs:[], started:false},
+  lip:{title:'{lab}',p:'{p3}', sub:'{p3} · orden del 6 nov',         av:'{wlab}', msgs:[], started:false},
   ctl:{title:'Control para renovar {t3n}', p:'{qmed}', sub:'{qmed} · para renovar la fórmula', av:'{wt3}', msgs:[], started:false}, /* Fase 10 · Brief 02 */
   sig:{title:'{tsig}', p:'{p1}', sub:'{p1} · desde el {sigd}', av:'{wt1}', msgs:[], started:false}, /* Fase 10 · Brief 06 */
   gen:{title:'Taremi',             p:'',      sub:'Asistente de IA', /* Fase 11 · Brief 03: sale "responde al instante". Fase 11 · cierre: "de IA" */            av:'T',  c:'var(--r-seleccion-fuerte)', msgs:[], started:false}
@@ -2056,7 +2081,7 @@ function slotHTML(fr,when,doc,sede,soloSede){
    sin decirlo, y una cita sí se puede agendar con meses de anticipación */
 /* Fase 10 · Brief 02: ped vence el 10 de noviembre → solo se ofrecen los horarios anteriores (lun 9). Fase 11 · Brief 01b: fechas de la ficha */
 /* Fase 12 · Brief 05 (A): las fechas del lienzo son solo de la cirugía (marco 9; otra = rama G, «No pudo ir»). Las demás citas no cambian */
-var CIR_FECHAS=[['Mié 18 nov · 7:00 a. m.','Vie 20 nov · 9:30 a. m.'],['Lun 23 nov · 7:00 a. m.','Jue 26 nov · 9:30 a. m.']];
+var CIR_FECHAS=[['Jue 17 dic · 7:00 a. m.','Vie 18 dic · 9:30 a. m.'],['Lun 21 dic · 7:00 a. m.','Mar 22 dic · 9:30 a. m.']];
 function cirFechasWgt(otra){
   return '<div class="wgt-t">'+(otra ? 'Te busco otra fecha. {eps} tiene estas con el {doc3}:' : '{eps} tiene estas fechas con el {doc3}:')+'</div>'+
     CIR_FECHAS[otra?1:0].map(function(w){ return slotHTML('am',w,'{doc3}','{sede3}',true); }).join('')+
@@ -2067,37 +2092,38 @@ function slotsWgt(k){
   if(k===undefined) k=K();
   if(k==='cir') return cirFechasWgt(false); /* Fase 12 · Brief 05 (A) */
   return '<div class="wgt-t">Estos son los horarios más cercanos</div>'+
-    slotHTML('am','Lun 9 nov · 9:00 a.m.','{doc1}','{sede2}')+
-    slotHTML('pm','Lun 9 nov · 3:00 p.m.','{docm}','{sede1}')+
-    (card(k) && card(k).sinCupo ? '' : slotHTML('am','Jue 12 nov · 7:00 a.m.','{doc1}','{sede2}'))+ /* Fase 10 · Brief 16: por sinCupo, no por la clave */
+    slotHTML('am','Lun 7 dic · 9:00 a.m.','{doc1}','{sede2}')+
+    slotHTML('pm','Lun 7 dic · 3:00 p.m.','{docm}','{sede1}')+
+    (card(k) && card(k).sinCupo ? '' : slotHTML('am','Jue 10 dic · 7:00 a.m.','{doc1}','{sede2}'))+ /* Fase 10 · Brief 16: por sinCupo, no por la clave */
     '<button type="button" class="btn-p" data-act="ped.confirmar" disabled>Confirmar cita</button>'+
     '<button type="button" class="link-u" data-act="ped.mas">No me sirve ninguno</button>';
 }
 /* disponibilidad completa: primero el día, después la hora */
 /* Fase 11 · Brief 01b: noviembre. CAL_DIAS = la cuadrícula (lun 2 a mié 18); el lunes 16 es festivo y no tiene cupo */
-var CAL_DIAS=[2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
-var DIAS_LIBRES=[9,10,12,13,17,18];
-var CAL_MES=[]; for(var cmD=2; cmD<=30; cmD++) CAL_MES.push(cmD); /* Fase 12 · Brief 05 (B): la cuadrícula de la pestaña Calendario, lun 2 a lun 30 de noviembre */
+/* Fase 12 · Brief 11: diciembre. El selector va del mar 1 al mié 16 (el lunes, vacío); el mar 8 es festivo y no tiene cupo; entra el lun 14 */
+var CAL_DIAS=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16];
+var DIAS_LIBRES=[7,10,11,14,15,16];
 /* Fase 10 · Brief 02: para ped, el 10 (sin cupo) y los días después del vencimiento van en gris */
 function calWgt(k){
   if(k===undefined) k=K();
-  var cc=card(k)||{}, libres = cc.sinCupo ? [9] : DIAS_LIBRES; /* Fase 10 · Brief 16: por sinCupo y vence, no por la clave */
+  var cc=card(k)||{}, libres = cc.sinCupo ? [7] : DIAS_LIBRES; /* Fase 12 · Brief 11: antes [9] */ /* Fase 10 · Brief 16: por sinCupo y vence, no por la clave */
   var h='<div class="wgt-t">Elige un día y te muestro los horarios de ese día</div>'+
     '<div class="wgt-d">En gris, los días sin cupo.'+(cc.vence ? ' La orden vence el '+cc.vence+'.' : '')+'</div><div class="cal-w">';
   ['L','M','M','J','V','S','D'].forEach(function(d){ h+='<div class="cal-dow">'+d+'</div>'; });
+  h+='<div class="cal-d off" aria-hidden="true"></div>'; /* Fase 12 · Brief 11: el lunes antes del mar 1 va vacío */
   CAL_DIAS.forEach(function(d){
     if(libres.indexOf(d)>=0) h+='<button type="button" class="cal-d" data-day="'+d+'">'+d+'</button>';
     else h+='<div class="cal-d off'+(d===HOY_SIM.getDate()?' today':'')+'">'+d+'</div>';
   });
-  h+='<div class="cal-d off">19</div><div class="cal-d off">20</div><div class="cal-d off">21</div><div class="cal-d off">22</div></div>'; /* Fase 11 · Brief 01b */
+  h+='<div class="cal-d off">17</div><div class="cal-d off">18</div><div class="cal-d off">19</div><div class="cal-d off">20</div></div>'; /* Fase 12 · Brief 11: antes 19 a 22 */ /* Fase 11 · Brief 01b */
   h+='<button type="button" class="btn-p" data-act="ped.dia" disabled>Ver horarios de ese día</button>'+
      '<button type="button" class="link-u" data-act="ped.volversug">Volver a los horarios sugeridos</button>';
   return h;
 }
-var DOW={9:'Lun',10:'Mar',12:'Jue',13:'Vie',17:'Mar',18:'Mié'}; /* Fase 11 · Brief 01b */
+var DOW={}; CAL_DIAS.forEach(function(d){ DOW[d]=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][fechaHistoria(d, MES_HOY).getDay()]; }); /* Fase 12 · Brief 11: el día de la semana sale de la fecha (antes una lista fija de noviembre) */ /* Fase 11 · Brief 01b */
 function horasWgt(d){
-  var pre=DOW[d]+' '+d, preS=pre+' nov';
-  return '<div class="wgt-t">Horarios del '+pre.toLowerCase()+' de noviembre</div>'+
+  var pre=DOW[d]+' '+d, preS=pre+' '+MESCORTO[MESNUM[MES_HOY]]; /* Fase 12 · Brief 11: el mes de hoy, no «nov» fijo */
+  return '<div class="wgt-t">Horarios del '+pre.toLowerCase()+' de '+MES_HOY+'</div>'+
     slotHTML('am',preS+' · 8:00 a.m.','{doc1}','{sede2}')+
     slotHTML('am',preS+' · 11:30 a.m.','{doc2}','{sede1}')+
     slotHTML('pm',preS+' · 2:00 p.m.','{docm}','{sede1}')+
@@ -2267,12 +2293,12 @@ function resumeWgt(k){
 
 /* Fase 11 · Brief 04 (C): un solo texto para la intro de la autorización (INTRO.cir y PROB_H.falta).
    Fase 12 · Brief 05 (A): sale «Esta cirugía se ordenó por fuera de la red…»; queda el segundo mensaje del marco 2 */
-var CIR_INTRO='{eps} solo recibe órdenes de menos de un mes.<br><b>Hay que radicar antes del 7 de noviembre.</b><br>Yo la radico; tú solo revisas y confirmas.';
+var CIR_INTRO='{eps} solo recibe órdenes de menos de un mes.<br><b>Hay que radicar antes del 5 de diciembre.</b><br>Yo la radico; tú solo revisas y confirmas.';
 /* Fase 12 · Brief 05 (A): los 3 documentos que se adjuntan son los de la consulta ort que ya están en DOCS (no se crean nuevos).
    El lienzo dice «biometría»; aquí es «Exámenes previos a la cirugía», así se mantienen los 12 documentos */
 function cirAdj(){
   var ty=['orden','soporte','resultado'], t=['Orden de cirugía','Historia clínica de oftalmología','Exámenes previos a la cirugía'],
-      s=['{doc3} · 7 oct','{doc3} · 7 oct','Resultado · 16 oct'];
+      s=['{doc3} · 4 nov','{doc3} · 4 nov','Resultado · 13 nov'];
   return ty.map(function(x,i){ var ix=-1; DOCS.forEach(function(d,j){ if(ix<0 && d.ep==='ort' && d.ty===x) ix=j; }); return {ix:ix, t:t[i], s:s[i]}; });
 }
 /* una fila por documento (.exlist/.exrow): abre el visor. A la derecha: ok=true, check verde; ok=texto, ese texto como enlace.
@@ -2292,7 +2318,7 @@ function cirMsgD(){
     '<div class="wgt-d"><b>La demora es de {eps}, no tuya.</b></div>'+
     '<button type="button" class="btn-p" data-act="cir.queja">Prepara la queja conmigo</button>'};
   return {who:'t', cara:'atenta', wgtCls:'err', wgt:'<div class="wgt-t">'+WARN+'{eps} no respondió a tiempo.</div>'+
-  '<div class="wgt-d">El plazo era el 13 de noviembre. <b>La demora es de {eps}, no tuya.</b></div>'+
+  '<div class="wgt-d">El plazo era el 14 de diciembre. <b>La demora es de {eps}, no tuya.</b></div>'+
   '<div class="wgt-d">Puedo poner una queja ante la Superintendencia de Salud con el radicado #45892.</div>'+
   '<button type="button" class="btn-p" data-act="cir.queja">Prepara la queja conmigo</button>'+
   '<button type="button" class="link-u" data-act="cir.esperar">Esperar dos días más</button>'}; }
@@ -2308,17 +2334,17 @@ function cirMsgE(){ return {who:'t', cara:'atenta', wgtCls:'err', wgt:'<div clas
   '<button type="button" class="btn-p" data-act="cir.revisarApelacion">Pedir que reconsideren</button>'}; }
 function cirAdjHTML(){ return '<div class="exlist">'+cirAdj().map(function(a){ return cirDocRow(a.ix, a.t, a.s, true); }).join('')+'</div>'; }
 var INTRO = {
-  ped: [{who:'t', wgt:'<div class="wgt-t">La orden del control de {p1} se vence el 10 de noviembre</div>'+
+  ped: [{who:'t', wgt:'<div class="wgt-t">La orden del control de {p1} se vence el 8 de diciembre</div>'+
         '<div class="wgt-d">Puedo buscarte horarios disponibles en {eps} ahora mismo.</div>'+
         '<button type="button" class="btn-p" data-act="ped.agendar">Agendar cita</button>'}], /* Fase 10 · Brief 21 */
   /* Fase 12 · Brief 05 (A): marco 2, dos mensajes y los botones del lienzo. La miniatura de la orden abre el visor */
   cir: [{who:'t', text:'Leí la orden de cirugía de {p3}.<br>Antes de agendar, <b>{eps} tiene que autorizarla.</b>'+
-          '<div class="exlist ex-sola">'+cirDocRow(cirAdj()[0].ix,'Orden de {t2x}','{doc3} · 7 oct',false)+'</div>'}, /* Fase 12 · Brief 08A: sin caja gris */
+          '<div class="exlist ex-sola">'+cirDocRow(cirAdj()[0].ix,'Orden de {t2x}','{doc3} · 4 nov',false)+'</div>'}, /* Fase 12 · Brief 08A: sin caja gris */
         {who:'t', text:CIR_INTRO},
         {who:'t', wgt:'<button type="button" class="btn-p" data-act="cir.radicar">Prepárala conmigo</button>'+
           '<button type="button" class="btn-s" data-act="cir.quees">¿Qué es radicar?</button>'}],
   med: [{who:'t', medAviso:1, wgt:medAvisoHTML(medEntregaN(), false)}], /* Fase 10 · Brief 21. Fase 11 · aviso de entrega: la tarjeta de los puntos; se actualiza al llegar */
-  ter: [{who:'t', wgt:'<div class="wgt-t">La orden de terapias de {p2} vence el 18 de diciembre</div>'+
+  ter: [{who:'t', wgt:'<div class="wgt-t">La orden de terapias de {p2} vence el 15 de enero</div>'+
         '<div class="wgt-d">Quedan 12 sesiones. Conviene pedir cupo con tiempo.</div>'+ /* Fase 11 · Brief 04 (C) */
         '<button type="button" class="btn-p" data-act="ped.agendar">Buscar horarios</button>'}],
   lip: [{who:'t', wgt:'<div class="wgt-t">La toma de laboratorio de {p3} está sin agendar</div>'+
@@ -2353,7 +2379,7 @@ function msgEl0(m0){
       (m.comp.s?'<span class="comp-s">'+m.comp.s+'</span>':'')+
       (m.comp.x||'')+ /* Fase 10 · Brief 01: html extra del comprobante (stepper del cierre) */
       '<span class="comp-time"><span>'+fx(m.comp.time||'Hoy · 9:41 a.m.') /* Fase 12 · Brief 06 (B): la hora pasa por horaDura */+'</span>'+(m.comp.canal ? ' <span>· '+m.comp.canal+'</span>' : '')+'</span>'+ /* Fase 11 · comprobantes: hora y canal en una línea; si no cabe, el canal baja entero */
-      (m.comp.ev?'<button type="button" class="comp-ev" '+(m.comp.go?'data-go="'+m.comp.go+'"':'')+(m.comp.doc?' data-docview="'+m.comp.doc+'"':'')+'>'+
+      (m.comp.ev?'<button type="button" class="comp-ev" '+(m.comp.go?'data-go="'+m.comp.go+'"':'')+(m.comp.calwhen?' data-calwhen="'+m.comp.calwhen+'"':'')+ /* Fase 12 · Brief 11b */(m.comp.doc?' data-docview="'+m.comp.doc+'"':'')+'>'+
         (m.comp.icon||'<svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6"/></svg>')+
         m.comp.ev+'<span class="chev">'+CARD_CHEV+'</span></button>':'')+
       '</span></div>';
@@ -2521,7 +2547,7 @@ function introConLink(k, list){
 }
 var QUEES={
   cir:{t:'¿Qué es radicar?', sub:'Es el primer paso para que {eps} pague la cirugía.',
-    filas:[['send','Es pedir la autorización','Envío la orden a {eps} por su portal.'],['cal','Tiene plazo','{eps} solo recibe órdenes de menos de un mes: hasta el 7 nov.'],['doc','Yo lo hago por ti','Tú revisas lo que voy a enviar y confirmas.']]},
+    filas:[['send','Es pedir la autorización','Envío la orden a {eps} por su portal.'],['cal','Tiene plazo','{eps} solo recibe órdenes de menos de un mes: hasta el 5 dic.'],['doc','Yo lo hago por ti','Tú revisas lo que voy a enviar y confirmas.']]},
   med:{t:'¿Cómo funciona la fórmula?', q:'La orden del médico para el medicamento, en 3 entregas.', r:'La farmacia de tu EPS. Si no hay, tiene 48 horas para llevarlo a casa.', c:'Una entrega al mes. Al terminar, hay que renovarla.',
     w:[['Entrega','Lo que da la farmacia cada mes.'],['Renovar','Pedir un control para una fórmula nueva.']]},
   cita:{t:'¿Cómo funciona una cita?', q:'La cita que pide la orden del médico.', r:'Tu EPS y su IPS dan el horario.', c:'La orden vence. Agenda antes de esa fecha.',
@@ -2532,7 +2558,7 @@ var QUEES={
 QUEES.ped=QUEES.ctl=QUEES.cita;
 /* Fase 11 · Brief 06b: vacuna y terapia con texto propio (antes usaban el de cita). Sofía debe revisar los plazos */
 QUEES.sig={t:'¿Cómo funciona una vacuna?', q:'La vacuna que toca según el carné.', r:'Tu EPS y su IPS dan el horario.', c:'Se aplica desde el {sigd}.', w:[['Carné','El registro de las vacunas puestas.']]};
-QUEES.ter={t:'¿Cómo funciona la terapia?', q:'Las sesiones de terapia que autorizó tu EPS.', r:'Tu EPS y su IPS dan el horario.', c:'Valen hasta diciembre. Agenda antes.', w:[['Sesión','Cada visita de la terapia.']]};
+QUEES.ter={t:'¿Cómo funciona la terapia?', q:'Las sesiones de terapia que autorizó tu EPS.', r:'Tu EPS y su IPS dan el horario.', c:'Valen hasta enero. Agenda antes.', w:[['Sesión','Cada visita de la terapia.']]};
 /* Fase 12 · Brief 05 (A): conAccion = se abrió con «¿Qué es radicar?» (cir.quees): la hoja ofrece «Prepárala conmigo» y «Cerrar» */
 function openQueEs(conAccion){
   var q=QUEES[curThread]; if(!q) return;
@@ -2828,7 +2854,7 @@ function cierreMsg(t, dia, fila, sigue){
 function diaCorto(c, delta){ return cirDia(c, delta||0).replace(/^\S+ /,''); } /* «9 nov» */
 /* Fase 12 · Brief 05 (A): «Mar 17 nov» a partir de c.when, delta días antes o después (los separadores del hilo de la cirugía) */
 function cirDia(c, delta){
-  var d=((c&&c.when)||'').split(' · ')[0].split(' '), f=new Date(HOY_SIM.getFullYear(), MESNUM[MESFULL[d[2]]||'noviembre'], (+d[1])+delta);
+  var d=((c&&c.when)||'').split(' · ')[0].split(' '), f=fechaHistoria((+d[1])+delta, MESFULL[d[2]]||MES_HOY); /* Fase 12 · Brief 11 */
   return ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'][f.getDay()]+' '+f.getDate()+' '+MESCORTO[f.getMonth()];
 }
 /* Fase 10 · Brief 03 · núcleo de "agendada" que era de ped.confirmar, compartido con Pegar texto (pegUnir).
@@ -2844,7 +2870,7 @@ function citaAgendada(k,label,doc,sede,extra){
     s:label.replace(' · ',', ')+'<br>'+doc+' · '+sede, canal:'Por el portal de {eps}', /* Fase 11 · Brief 03: el canal. Fase 11 · comprobantes: deja de ser línea propia, va con la hora */
     x:pasosAgendar(k), /* Fase 11 · stepper en cada cambio de paso */
     time:'Hoy · 9:41 a.m.',
-    ev:'Ver en el calendario', go:'F1',
+    ev:'Ver en el calendario', go:'F1', calwhen:label, /* Fase 12 · Brief 11b */
     icon:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>'
   }}, /* Fase 11 · Brief 04 (C): un solo acuse; sale "Listo, … ya está en «En curso», en Inicio." */
   {who:'t', text:'Te aviso un día antes y te recuerdo qué llevar.'}];
@@ -2911,7 +2937,7 @@ var ACT = {
   },
   'ped.confirmar': function(el){
     var w=el.closest('.wgt'), sel=w.querySelector('.slot.sel');
-    var label = sel ? sel.getAttribute('data-slot') : 'Lun 9 nov · 3:00 p.m.';
+    var label = sel ? sel.getAttribute('data-slot') : 'Lun 7 dic · 3:00 p.m.';
     var doc = sel ? sel.getAttribute('data-doc') : '{docm}';
     var sede = sel ? sel.getAttribute('data-sede') : '{sede1}';
     lock(el);
@@ -3059,7 +3085,7 @@ var ACT = {
   'cita.resultados': function(el){
     var k=K(), c=card(k); if(!c || c.st!=='esperando') return;
     DOCS.push({ep:'hta', t:'Resultado de {labl}', /* Fase 11 · Brief 01b */ s:'Resultado · toma del '+fechaCita(c).replace(/^\S+ /,''), p:'{wlab}', ty:'resultado', pag:1, cat:'res', lab:true, th:'lip',
-      rel:'Responde a la orden de {labl} del 9 de octubre. El trámite se cerró cuando llegó este resultado.'});
+      rel:'Responde a la orden de {labl} del 6 de noviembre. El trámite se cerró cuando llegó este resultado.'});
     var ix=DOCS.length-1;
     bovFresh=true; /* mismo aviso de un solo uso que al guardar un escaneo · Fase 10 · corrección Bóveda */
     bovMarcarNuevos([DOCS[ix]]); /* Fase 10 · Brief 19 */
@@ -3202,9 +3228,9 @@ var ACT = {
   'cir.cancelar': function(el){
     lock(el);
     commit('cir',{who:'s', text:'Ahora no'});
-    play('cir',[{who:'t', text:'No envié nada.<br>La orden sirve hasta el <b>7 de noviembre</b>.'} /* Fase 12 · Brief 06 (B): sin la promesa de recordar */,
+    play('cir',[{who:'t', text:'No envié nada.<br>La orden sirve hasta el <b>5 de diciembre</b>.'} /* Fase 12 · Brief 06 (B): sin la promesa de recordar */,
       {who:'t', wgt:'<button type="button" class="btn-p" data-act="cir.radicar">Prepárala conmigo</button>'}]);
-    THREADS.cir.sub='{p3} · Radicar antes del 7 nov'; refreshHilo('cir');
+    THREADS.cir.sub='{p3} · Radicar antes del 5 dic'; refreshHilo('cir');
   },
   'cir.confirmar': function(el){
     lock(el);
@@ -3216,7 +3242,7 @@ var ACT = {
     play('cir',[{who:'t', think:2, wgt:'<div class="wgt-t">Radiqué la autorización en {eps}.</div>'+
       cirEstadoHTML('Radicada en el portal de {eps} · 9:41 a. m.', 1)+ /* Fase 12 · Brief 08Ac: tarjeta de estado (marco F05) */
       '<div class="wgt-d">Radicado #45892 · Orden, historia clínica y exámenes previos</div>'+
-      '<div class="wgt-d">Tienen que responder a más tardar el <b>13 de noviembre</b>.<br>Si no responden, te digo qué hacer.</div>'+
+      '<div class="wgt-d">Tienen que responder a más tardar el <b>14 de diciembre</b>.<br>Si no responden, te digo qué hacer.</div>'+
       '<button type="button" class="link-u" data-go="DOCS">Ver qué se envió</button>'},
       /* Fase Móvil · Punto 1c: chips "Simular" — reemplazan los saltos directos a trab/negado del panel externo.
          Fase 12 · Brief 05 (A): primero el camino principal, la aprobación */
@@ -3226,7 +3252,7 @@ var ACT = {
         '<button type="button" class="chip-o chip-sim" data-act="cir.simNegado">'+SIM_IC+'Simular: negaron la autorización</button>'+
         '</div>'}]);
     THREADS.cir.sub='{p3} · En revisión'; refreshHilo('cir'); /* Fase 11 · Brief 03: sale "día 1 de 5". Fase 12 · Brief 05 (A): la línea del lienzo */
-    setCard('cir',{st:'encurso', sub:'{p3} · Respuesta a más tardar el 13 de noviembre', pill:'Radicado', pc:'espera',
+    setCard('cir',{st:'encurso', sub:'{p3} · Respuesta a más tardar el 14 de diciembre', pill:'Radicado', pc:'espera',
       bov:['{p3} · radicada, esperando respuesta de {eps}','En trámite','espera']}); /* Fase 12 · Brief 06 (B): un solo acuse; el hilo ya confirmó la radicación y F06 no lleva aviso */
     renderInicio();
   },
@@ -3238,7 +3264,7 @@ var ACT = {
     /* Fase 12 · Brief 06 (A): marco D. Sale la caja «TRÁMITE ESTANCADO» con «Escalar» y «Llamar»; el sábado 14, después del plazo del 13 */
     if(!cirSimRamaOk()) return;
     bloquearActs('cir', CIR_RAMA_ACTS); /* Fase 12 · Brief 08Ac */
-    commit('cir',{sep:'Sáb 14 nov'});
+    commit('cir',{sep:'Mar 15 dic'});
     setCard('cir',{espero:false}); /* si se vuelve a simular, «Esperar dos días más» sale otra vez */
     play('cir',[cirMsgD()]);
     THREADS.cir.sub='{p3} · <em>Sin respuesta</em>'; refreshHilo('cir');
@@ -3253,11 +3279,11 @@ var ACT = {
        y el enlace a la negación completa (el prototipo no tiene ese documento). El martes 10, dentro del plazo */
     if(!cirSimRamaOk()) return;
     bloquearActs('cir', CIR_RAMA_ACTS); /* Fase 12 · Brief 08Ac */
-    commit('cir',{sep:'Mar 10 nov'});
+    commit('cir',{sep:'Mié 9 dic'});
     play('cir',[cirMsgE()]);
     THREADS.cir.sub='{p3} · <em>{eps} la negó</em>'; refreshHilo('cir');
     setCard('cir',{st:'trabado', sub:'{p3} · <em>{eps} negó la autorización</em>', pill:'Negada', pc:'negada',
-      bov:['{p3} · <em>negada el 10 de noviembre</em>','Negada','negada']});
+      bov:['{p3} · <em>negada el 9 de diciembre</em>','Negada','negada']});
     renderInicio();
   },
   /* Fase 12 · Brief 06 (A): «No me resolvieron, escalar» (cir.llamar) y la reconsideración sin respuesta llegan a D2, como «Prepara la queja conmigo» */
@@ -3341,7 +3367,7 @@ var ACT = {
     var queja=c.pill==='Escalado', directa=c.pill==='Radicado', aprob=cirAprob(c);
     /* Fase 12 · Brief 05c: sin notificación del celular; el «Simular:» agrega los mensajes directo al hilo */
     bloquearActs('cir', CIR_RAMA_ACTS); /* Fase 12 · Brief 08Ac */
-    commit('cir',{sep:'Mar '+aprob[1]}); /* las dos fechas caen en martes */
+    commit('cir',{sep:'Mié '+aprob[1]}); /* Fase 12 · Brief 11: las dos aprobaciones caen en miércoles (9 y 16 dic) */ /* las dos fechas caen en martes */
     /* Fase 12 · Brief 06 (A): D4 empieza en «Fueron {N} días…» (N, desde la radicación) y E4 en «aprobó la reconsideración». Sale el «8» fijo */
     var dias=Math.round((CIR_APROB2[3]-HOY_SIM)/864e5);
     play('cir',[{who:'t', cara:'celebra', wgt:'<div class="wgt-t">'+(queja ? 'Fueron '+dias+' días y una queja, pero quedó.' : '{eps} aprobó '+(directa ? 'la autorización' : 'la reconsideración')+'.')+'</div>'+
@@ -3406,7 +3432,7 @@ var ACT = {
     lock(el);
     commit('cir',{who:'s', text:'Muéstrame la negación completa'});
     play('cir',[{who:'t', wgt:'<div class="wgt-t">Esto fue lo que respondieron</div>'+
-      '<div class="wgt-d"><b>Radicado:</b> AUT-2026-11938<br><b>Fecha de notificación:</b> 13 de noviembre<br><b>Causal citada:</b> falta de justificación médica para atención fuera de red.</div><div class="wgt-d">Tienes de 2 a 5 días hábiles para pedir que reconsideren. Guardé la negación en la Bóveda.</div>'+ /* Fase 11 · Brief 04 (C) */
+      '<div class="wgt-d"><b>Radicado:</b> AUT-2026-11938<br><b>Fecha de notificación:</b> 11 de diciembre<br><b>Causal citada:</b> falta de justificación médica para atención fuera de red.</div><div class="wgt-d">Tienes de 2 a 5 días hábiles para pedir que reconsideren. Guardé la negación en la Bóveda.</div>'+ /* Fase 11 · Brief 04 (C) */
       '<button type="button" class="btn-s" data-go="G1" data-bovcat="all">Ver en la Bóveda</button>'}]);
   },
   /* Fase 10 · Brief 15: con otra EPS (o en la propia historia) no hay teléfono: nunca se inventa uno. telLinea() da la línea sin número */
@@ -3471,7 +3497,7 @@ var ACT = {
      lim:null: la fecha límite de la entrega 2 ya no aplica y la de la 3 no está en los datos (no se inventa) */
   'med.tercera': function(el){
     var c=card('med'); if(!c || c.st!=='encurso' || !c.entrega) return;
-    var hoy=new Date(HOY_SIM.getFullYear(), MESNUM[c.entrega.mesTexto], c.entrega.dia);
+    var hoy=fechaHistoria(c.entrega.dia, c.entrega.mesTexto); /* Fase 12 · Brief 11: la tercera entrega es en enero de 2027 */
     commit('med',{sep:c.entrega.dia+' de '+c.entrega.mesTexto});
     var aviso={who:'t', medAviso:1, wgt:medAvisoHTML(3, false, hoy)};
     setCard('med',{st:'accionable', sub:'{qmed} · Reclamar la entrega 3 de 3', /* Fase 12 · Brief 08A */ pill:'Pendiente', pc:'pendiente', entrega:null, lim:null});
@@ -3506,11 +3532,11 @@ function medReclamada(){ /* Fase 11 · aviso de entrega: sale pre ("Llegó a dom
     {who:'t', wgt:'<div class="wgt-t">Una cosa más</div>'+
       '<div class="wgt-d">Con la entrega 3 se acaba esta fórmula. Para renovarla, {p3} necesita un control.</div><div class="wgt-d">¿Te lo pido desde ya?</div>'+ /* Fase 11 · Brief 04 (C) */
       '<button type="button" class="btn-p" data-act="med.control">Sí, pedir cita de control</button>'}, /* Fase 11 · Brief 03: sale "Recordármelo después" */
-    {who:'t', wgt:simChip('med.tercera','Simular: llegó el 4 de diciembre')} /* Fase 11 · simular la tercera entrega: el reloj del trámite llega a la fecha de la 3 */
+    {who:'t', wgt:simChip('med.tercera','Simular: llegó el 2 de enero')} /* Fase 11 · simular la tercera entrega: el reloj del trámite llega a la fecha de la 3 */
   ]);
   THREADS.med.sub='{qmed} · entrega 2 de 3'; refreshHilo('med');
-  setCard('med',{st:'encurso', sub:'{qmed} · próxima entrega desde el 4 dic', /* Fase 11 · Brief 01b */ pill:'Reclamada', pc:'espera', /* Fase 8 · Yifrah #2: "Latente" era vocabulario poco común */
-    entrega:{dia:4, mesTexto:'diciembre'}, ultEntrega:hoyTexto() /* Fase 11 · Brief 03 */}, '{t3} ya está en «En curso»') /* Fase 10 · Rediseño · Brief 10 */;
+  setCard('med',{st:'encurso', sub:'{qmed} · próxima entrega desde el 2 ene', /* Fase 11 · Brief 01b */ pill:'Reclamada', pc:'espera', /* Fase 8 · Yifrah #2: "Latente" era vocabulario poco común */
+    entrega:{dia:2, mesTexto:'enero'}, ultEntrega:hoyTexto() /* Fase 11 · Brief 03 */}, '{t3} ya está en «En curso»') /* Fase 10 · Rediseño · Brief 10 */;
   medAvisoRecibida(n); /* Fase 11 · aviso de entrega: después de setCard, para que salga "desde el 4 de diciembre" */
   renderInicio();
 }
@@ -3559,9 +3585,9 @@ var VOICES = {
   ],
   ped:[
     {k:'ped', t:'0:05', tx:'¿Qué tengo que llevar al control de {p1}?',
-     r:'La orden médica del 8 de octubre, el carné de vacunación y el documento de identidad. Los tres están en la Bóveda, te los muestro ese día.'},
+     r:'La orden médica del 5 de noviembre, el carné de vacunación y el documento de identidad. Los tres están en la Bóveda, te los muestro ese día.'},
     {k:'ped', t:'0:06', tx:'¿La orden todavía sirve o ya se venció?',
-     r:'Sirve hasta el 10 de noviembre. Quedan 4 días, por eso te la puse de primera en Inicio.'}
+     r:'Sirve hasta el 8 de diciembre. Quedan 4 días, por eso te la puse de primera en Inicio.'}
   ],
   cir:[
     {k:'cir', t:'0:06', tx:'¿Cuánto llevamos esperando esta autorización?',
@@ -3599,7 +3625,7 @@ function voiceNote(){
   if(esPropia() && key==='ped') list=[
     {k:'ped', t:'0:05', tx:'¿Qué tengo que llevar a '+CITA.ped.cierre.replace(/^el /,'al ').replace(/^tu /,'mi ')+'?', /* quien habla dice "mi control" */
      r:cap1(llevarFrase())+'. La orden está en la Bóveda: te la muestro ese día. Lo demás llévalo en físico.'}, /* Fase 11 · Brief 04 (C) */
-    {k:'ped', t:'0:06', tx:'¿La orden todavía sirve o ya se venció?', r:'Sirve hasta el 28 de noviembre. Quedan 22 días.'}];
+    {k:'ped', t:'0:06', tx:'¿La orden todavía sirve o ya se venció?', r:'Sirve hasta el 26 de diciembre. Quedan 22 días.'}];
   var v = list.length ? list[vi % list.length] : null; vi++;
   micBtn.classList.add('rec'); micUsado=true; /* Fase 10 · Brief 48: el permiso de micrófono en Configuración */
   chatInput.placeholder='Escuchando…';
@@ -3713,7 +3739,7 @@ function textReply(txt){
       else if(ac.st==='resuelto' || /autorizada/.test(THREADS.cir.sub||'')) r='{eps} aprobó la autorización de la {t2x} de {p3}.';
       else if(ac.st==='encurso' && ac.pill==='Escalado') r='La queja de la {t2x} de {p3} ya está ante Supersalud. Te aviso cuando {eps} responda.'; /* Fase 11 · revisión de frases */
       else if(ac.st==='encurso' && ac.pill==='Apelada') r='La reconsideración de la {t2x} de {p3} está radicada ante {eps}. Tiene 10 días hábiles para responder. Si se pasa, te aviso.'; /* Fase 11 · revisión de frases */ /* Fase 10 · Brief 14 (cierre): texto de Lida */
-      else if(ac.st==='encurso') r='La autorización de la {t2x} de {p3} está radicada ante {eps}. Responde a más tardar el 13 de noviembre. Si se pasa, te aviso.'; /* Fase 11 · revisión de frases */ /* Fase 11 · Brief 03: la fecha */
+      else if(ac.st==='encurso') r='La autorización de la {t2x} de {p3} está radicada ante {eps}. Responde a más tardar el 14 de diciembre. Si se pasa, te aviso.'; /* Fase 11 · revisión de frases */ /* Fase 11 · Brief 03: la fecha */
       else r='La autorización de la {t2x} de {p3} todavía no está radicada ante {eps}. Si quieres, la radico ahora.';
     }
   }
@@ -4000,7 +4026,7 @@ function guardarTap(){
   var hcInc = detView.has[0] && !detView.hoja2;
   var hcDoc = scanDoc(function(d){ return d.ep==='ort' && d.ty==='soporte' && /^Historia clínica/.test(d.t); }); /* Fase 10 · Brief 47: también si su persona no está en la familia */
   if(hcDoc && detView.has[0] && !obMailActive && !fabMailActive){
-    hcDoc.s = hcInc ? '7 de octubre · 1 de 2 hojas' : '7 de octubre · 2 hojas'; /* Fase 11 · Brief 01b */
+    hcDoc.s = hcInc ? '4 de noviembre · 1 de 2 hojas' : '4 de noviembre · 2 hojas'; /* Fase 11 · Brief 01b */
     if(hcInc) hcDoc.pill=['Falta una hoja','pendiente']; else delete hcDoc.pill;
     renderBoveda();
   }
@@ -4018,14 +4044,14 @@ function guardarTap(){
     }
     if(detView.has[2]){
       fDoc = scanDoc(function(d){ return d.fscan; }); /* Fase 10 · Brief 47 */
-      if(!fDoc){ fDoc={ep:'ort', t:'Fórmula médica, 7 de octubre', s:'7 de octubre', p:'{wort}', ty:'orden', cat:'med', pag:1, fscan:true}; DOCS.push(fDoc); }
+      if(!fDoc){ fDoc={ep:'ort', t:'Fórmula médica, 4 de noviembre', s:'4 de noviembre', p:'{wort}', ty:'orden', cat:'med', pag:1, fscan:true}; DOCS.push(fDoc); }
       if(medMissing){ fDoc.pill=FALTA_MED.slice(); delete fDoc.med; } else { delete fDoc.pill; fDoc.med=mi ? mi.value.trim() : ''; }
     }
     renderBoveda();
   }
   /* Fase 11 · Brief 14b: {lab} se revela solo al escanear su orden (ya no por el correo) */
   var lipDoc = scanDoc(function(d){ return d.ep==='hta' && d.ty==='orden' && d.th==='lip'; }); /* Fase 11 · Brief 01b */
-  if(!lipDoc && detView.has[3] && !obMailActive && !fabMailActive){ lipDoc={ep:'hta', t:'Orden de {labl}', s:'Medicina general · 9 de octubre', p:'{wlab}', ty:'orden', pag:1, cat:'ord', th:'lip'}; DOCS.push(lipDoc); } /* Fase 11 · Brief 14b: se crea al escanear, como la fórmula */
+  if(!lipDoc && detView.has[3] && !obMailActive && !fabMailActive){ lipDoc={ep:'hta', t:'Orden de {labl}', s:'Medicina general · 6 de noviembre', p:'{wlab}', ty:'orden', pag:1, cat:'ord', th:'lip'}; DOCS.push(lipDoc); } /* Fase 11 · Brief 14b: se crea al escanear, como la fórmula */
   /* Fase 11 · Brief 17: lo que la persona corrigió (entidad y fecha) queda en el documento; lo leído sin cambios no se guarda */
   [hcDoc, ordDoc, fDoc, lipDoc].forEach(function(dd, i){
     if(!dd || !detView.has[i]) return;
@@ -4150,7 +4176,12 @@ function finArmar(){
 }
 function finTap(){ tipSeen=true; show('A1'); }
 /* Fase 10 · Brief 08d: "Ver en el Calendario" abre #F1, donde {lab} está en «Sin agendar» (Fase 11 · Brief 05) */
-function finCalTap(){ tipSeen=true; show('F1'); }
+function finCalTap(){ tipSeen=true;
+  /* Fase 12 · Brief 11b (ajuste): {lab} no tiene cita; el Calendario abre en el mes en que vence la orden (5 ene), sin día elegido.
+     Solo si ese mes está en el rango del Calendario (el de hoy o el siguiente) */
+  var lv=/(\d{1,2}) de (\w+)/.exec(fechaLim(card('lip')||{})), lm = lv && (lv[2] in MESNUM) ? MESNUM[lv[2]] : null;
+  if(lm!==null && (lm===HOY_SIM.getMonth() || lm===calMesSig(HOY_SIM.getMonth()))){ calMes=lm; calDaySel=null; }
+  show('F1'); }
 /* Fase 10 · Brief 08f: "Completar" abre el documento marcado en la Bóveda; "Escanear la hoja 2" abre la cámara solo para esa hoja */
 function finCompTap(b){ var ix=b.getAttribute('data-ix'); if(ix===null) return; tipSeen=true; show('G1'); openViewer(ix); }
 var hoja2Mode=false;
@@ -4159,7 +4190,7 @@ function hoja2Done(){
   hoja2Mode=false;
   var hc=DOCS.filter(function(d){ return d.ep==='ort' && d.ty==='soporte' && /^Historia clínica/.test(d.t); })[0];
   if(!hc){ show('G1'); return; }
-  hc.s='7 de octubre · 2 hojas'; delete hc.pill;
+  hc.s='4 de noviembre · 2 hojas'; delete hc.pill;
   show('G1'); openViewer(DOCS.indexOf(hc)); vFixToast();
 }
 var PEOPLE={};
@@ -4804,7 +4835,11 @@ document.addEventListener('click', function(e){
   if(e.target.closest('[data-bovclear]')){ bovQuery=''; renderBoveda(); return; }
   /* Fase 10 · Brief 06: "Nueva pregunta" vuelve a la bienvenida; la tarjeta de la mascota abre la pestaña Taremi */
   var cd=e.target.closest('[data-calday]'); /* Fase 10 · Brief 06 */
-  if(cd){ var v=cd.getAttribute('data-calday'); calDaySel = (v==='all' || parseInt(v,10)===calDaySel) ? null : parseInt(v,10); renderCalendario(); return; }
+  if(cd){ var v=cd.getAttribute('data-calday'); calDaySel = (v==='all' || v===calDaySel) ? null : v; renderCalendario(); return; } /* Fase 12 · Brief 11b: la clave «mes-día» */
+  /* Fase 12 · Brief 11b: flechas del mes. Borran el día elegido; si la flecha tocada queda oculta, el foco pasa a la otra */
+  var cmb=e.target.closest('[data-calmes]');
+  if(cmb){ var haciaSig=cmb.getAttribute('data-calmes')==='1', hoyM=HOY_SIM.getMonth(); calMes = haciaSig ? calMesSig(hoyM) : hoyM; calDaySel=null; renderCalendario();
+    if(cmb.hidden){ var otra=document.getElementById(haciaSig ? 'calAnt' : 'calSig'); if(otra && !otra.hidden) otra.focus(); } return; }
   if(e.target.closest('[data-cursofold]')){ cursoOpen=!cursoOpen; renderInicio(); return; }
   if(e.target.closest('#mascotHd') && cur==='A1' && !e.target.closest('button')){ openThread('gen'); return; }
   if(e.target.closest('#famChip')){ popToggle(document.getElementById('famChip'), document.getElementById('famMenu'), renderFamMenu); return; } /* Fase 10 · Rediseño · Brief 12 */
@@ -4852,7 +4887,8 @@ document.addEventListener('click', function(e){
     if(t==='CAP'){ fdToggle(go); return; } /* Fase 10 · Rediseño · Brief 11: FAB desplegado (también desde el "+" del compositor) */
     if(t==='NOTIF'){ openNotif(); return; } /* Fase 10 · Rediseño · Brief 12: pantalla propia */
     if(t==='DOCS'){ openDocsSheet(go.getAttribute('data-docs')); return; } /* Fase 12 · Brief 06 (A): data-docs elige la queja o la reconsideración */
-    if(go.hasAttribute('data-cirev')){ var cv=card('cir'); calDaySel = cv && cv.when ? calDay(cv.when) : null; } /* Fase 12 · Brief 05 (B): el comprobante abre el Calendario en el día real de la cirugía (también si se reagendó) */
+    if(go.hasAttribute('data-cirev')){ var cv=card('cir'); if(cv && cv.when) calIr(cv.when); else calDaySel=null; } /* Fase 12 · Brief 11b: mes y día */
+    if(go.hasAttribute('data-calwhen')) calIr(go.getAttribute('data-calwhen')); /* Fase 12 · Brief 11b: «Ver en el calendario» del comprobante abre el mes y el día de la cita nueva */ /* Fase 12 · Brief 05 (B): el comprobante abre el Calendario en el día real de la cirugía (también si se reagendó) */
     /* Fase 8 · Brief 6.1: cancelar a mitad de camino no debe dejar la bandera pegada para un escaneo posterior */
     if(t==='BACKMAIN'){ fabMailActive=false; goBackMain(); return; }
     /* Fase 6 · Brief 3: galería sí tiene una pantalla propia a la que volver; las opciones directas del FAB desplegado ("Pegar texto de WhatsApp", "Conectar tu correo") no, así que su atrás sale del flujo */
@@ -4945,9 +4981,9 @@ topBack.addEventListener('click', function(){
    Mismo embudo de la v6 §4: esto entendí → ¿de quién es? → ¿qué trámite es? Nada se guarda sin elegir a la persona.
    La lectura es simulada: un texto con fecha y hora se lee como el mensaje de ejemplo (PEG_MSG); uno sin ellas recibe la respuesta honesta.
    ============================================================ */
-var PEG_MSG='{eps} le informa: su cita de {t1l} quedó asignada para el lunes 9 de noviembre a las 3:00 p.m. con {docm} en {sede1}. Por favor llegar 20 minutos antes.';
+var PEG_MSG='{eps} le informa: su cita de {t1l} quedó asignada para el lunes 7 de diciembre a las 3:00 p.m. con {docm} en {sede1}. Por favor llegar 20 minutos antes.';
 /* el horario de ped que ya existe en slotsWgt() (el mismo que usa ped.confirmar por defecto) */
-var PEG_CITA={when:'Lun 9 nov · 3:00 p.m.', doc:'{docm}', sede:'{sede1}', llegar:20};
+var PEG_CITA={when:'Lun 7 dic · 3:00 p.m.', doc:'{docm}', sede:'{sede1}', llegar:20};
 var WARN_IC='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>';
 /* res: null | 'nada' | 'ok' · who: persona elegida · fin: null | 'ped' (unida al trámite) | 'bov' (solo Bóveda) · doc: el que se guardó */
 var peg={txt:'', res:null, who:null, fin:null, doc:null};
@@ -5016,7 +5052,7 @@ function renderPegRes(){
       t:'Guardé la cita del {t1l} de {p1}',
       s:PEG_CITA.when+' · '+PEG_CITA.doc+' · '+PEG_CITA.sede,
       time:'Hoy · 9:41 a.m.',
-      ev:'Ver en el calendario', go:'F1',
+      ev:'Ver en el calendario', go:'F1', calwhen:PEG_CITA.when, /* Fase 12 · Brief 11b */
       icon:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="16" y1="3" x2="16" y2="7"/></svg>'
     }}));
   }
@@ -6138,7 +6174,7 @@ function resetDemo(){
   for(var qk in QLLEVAR0) QLLEVAR[qk]=JSON.parse(JSON.stringify(QLLEVAR0[qk])); /* Fase 10 · Brief 21 (corrección 2) */
   CITA.ped=JSON.parse(JSON.stringify(CITA_PED0)); QLLEVAR.ped=JSON.parse(JSON.stringify(QLLEVAR_PED0)); proPend=null;
   for(var k in THREADS0){ THREADS[k].msgs=[]; THREADS[k].started=false; THREADS[k].sub=THREADS0[k].sub; THREADS[k].p=THREADS0[k].p; THREADS[k].seen=0; } /* Fase 10 · Brief 06: seen */
-  cursoOpen=false; calDaySel=null; /* Fase 10 · Brief 06 */
+  cursoOpen=false; calDaySel=null; /* Fase 10 · Brief 06 */ calMes=HOY_SIM.getMonth(); /* Fase 12 · Brief 11b */
   notifFrom=null; /* Fase 10 · Rediseño · Brief 12 */
   pendingToast=null; pendingToastKey=null; undoSnap=null; freshConfirmKey=null; vi=0; chatInput.value=''; micMode(); bovReset();
   DRAFTS={}; SIMUSED={}; /* Fase 10 · Brief 02b */ probPanelClose(); /* Fase 10 · Brief 21 */ keepShots=false; tipSeen=false; bovFresh=false; bovFolder=null; /* Fase 10 · corrección Bóveda */ BOVNEW={}; bovAviso=null; /* Fase 10 · Brief 19 */ resetCam();
