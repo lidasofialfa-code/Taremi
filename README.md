@@ -2,7 +2,7 @@
 
 **Tu guía para navegar el sistema de salud.** Prototipo de una app asistente con IA para personas que cuidan la salud de su familia en Colombia.
 
-Proyecto de diseño UX/UI hecho por **Lida Alfonso** en el bootcamp de BIT (Bogotá Institute of Technology), 2026. Sigue en desarrollo.
+Proyecto de diseño UX/UI hecho por **Lida Alfonso** en el bootcamp de BIT (Bogotá Institute of Technology), 2026.
 
 **Probar el prototipo:** https://taremi.vercel.app/
 
